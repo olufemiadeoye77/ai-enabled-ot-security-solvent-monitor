@@ -76,12 +76,15 @@ No simulated value will be represented as actual plant telemetry.
 
 | Variable | Unit | Class |
 |---|---|---|
-| Condenser inlet temperature | °C | M |
-| Condenser outlet temperature | °C | M |
-| Condenser pressure | kPa | M |
-| Cooling water inlet temperature | °C | M |
-| Cooling water outlet temperature | °C | M |
-| Condenser performance indicator | % | C |
+| Condenser vapour inlet temperature (per condenser) | °C | M |
+| Condensed liquid outlet temperature (per condenser) | °C | M |
+| Extraction condenser pressure (CON-001) | kPa | M |
+| Condenser cooling-water inlet temperature (per condenser) | °C | M |
+| Condenser cooling-water outlet temperature (per condenser) | °C | M |
+| Cooling tower temperature range (CALC-010) | °C | C |
+| Condenser cooling-water temperature rise (CALC-011) | °C | C |
+
+CALC-010 and CALC-011 are temperature-difference indicators only. They do not independently establish cooling-tower or condenser efficiency, thermal duty, approach temperature or fouling. CALC-011 shall produce separately identifiable results for each of the five condenser systems. CALC-009 remains reserved and undefined; no condenser performance percentage is currently calculated.
 
 ### Equipment and Utilities
 
@@ -98,18 +101,71 @@ No simulated value will be represented as actual plant telemetry.
 
 ### Plant Utilization
 
-Utilization (%) = Actual throughput / 50 x 100.
+Hourly plant utilization (%) =
+
+Actual PKC throughput (tonnes/hour)
+÷ (50 tonnes/day ÷ 24 hours/day) × 100.
+
+Daily plant utilization (%) =
+
+Actual PKC processed (tonnes/day)
+÷ 50 tonnes/day × 100.
+
+The rated hourly capacity shall be derived from the
+50 TPD design basis and 24-hour operating assumption.
+The rounded value of 2.083 tonnes/hour is for display
+only and shall not be used as the calculation constant.
+
+Each calculation shall use a matching reporting period
+and production measurement basis.
+
+Calculation ID: CALC-001.
 
 ### Solvent Consumption Intensity
 
-Solvent consumption (L/tonne) =
-Solvent makeup (L) / PKC processed (tonnes).
+**Fresh solvent makeup intensity (L/tonne) =**
 
-Gross solvent circulation must not be confused with solvent makeup.
+Fresh solvent makeup (L) / PKC processed (tonnes).
+
+Calculation ID: CALC-002.
+
+Fresh solvent makeup and PKC processed shall cover the same
+reporting period and use compatible measurement bases.
+
+The fresh solvent makeup quantity must be supported by valid,
+suitable measurements or approved records. A zero or unavailable
+production denominator shall prevent a valid intensity calculation.
+
+**Unaccounted solvent intensity (L/tonne) =**
+
+Unaccounted solvent (L) / PKC processed (tonnes).
+
+Calculation ID: CALC-006.
+
+This intensity shall only be calculated where the underlying
+unaccounted solvent reconciliation (CALC-005) is available
+and suitable for calculation, and the production denominator
+is valid.
+
+The numerical unaccounted solvent result and its derived
+intensity shall retain their positive or negative signs.
+Neither sign independently establishes physical solvent
+loss or gain.
+
+Detailed accounting boundaries, measurement requirements,
+reconciliation quality and engineering interpretation are
+specified in Section 12.
+
+Gross solvent circulation intensity is a separate indicator
+(CALC-004). It shall not be confused with fresh solvent makeup.
+Its measurement point and aggregation method require engineering
+approval before it is treated as a verified plant indicator.
 
 ### Extraction Performance
 
 Apparent oil removal efficiency (%) is estimated as:
+
+Calculation ID: CALC-003.
 
 Apparent oil removal efficiency (%) =
 (Feed oil input mass - Residual oil in meal mass)
@@ -131,8 +187,18 @@ Oil fractions must be expressed as decimals when used in
 mass calculations. For example, 2% = 0.02.
 
 Feedstock and meal oil results must come from representative
-laboratory samples. Missing or unreliable measurements must
-be flagged rather than estimated without a documented method.
+laboratory samples.
+
+The feed oil input mass must be positive and supported by
+valid, suitable measurements. A zero, missing, invalid or
+unsuitable feed oil input shall prevent a valid calculation.
+
+Feed and meal mass, moisture and analytical measurement
+bases must be compatible. Where they differ, an approved
+conversion method shall be documented before calculation.
+
+Missing or unreliable measurements must be flagged rather
+than estimated without a documented method.
 
 This indicator estimates oil removal from the meal. It must
 not automatically be interpreted as recovered oil production,
@@ -141,22 +207,171 @@ may affect the final recovered quantity.
 
 ### Solvent Inventory Reconciliation
 
-The initial solvent reconciliation indicator is:
+The initial solvent reconciliation indicator uses the
+designated solvent storage tank inventory.
 
 **Unaccounted solvent (L) =**
 
-Opening solvent inventory + External solvent receipts
-- Closing solvent inventory
-- Accounted external solvent outputs.
+REC-001 (opening solvent storage tank inventory)
++ REC-002 (external solvent receipts)
++ REC-003 (transfers into the accounting boundary)
+- REC-004 (closing solvent storage tank inventory)
+- REC-005 (aggregate accounted external solvent outputs)
+- REC-006 (transfers out of the accounting boundary).
 
-Fresh solvent makeup intensity is calculated separately:
+Calculation ID: CALC-005.
+
+Unmeasured solvent retained in process equipment and pipework
+shall not be added to the opening or closing tank inventory.
+REC-011 shall remain qualitative supporting information
+and shall not enter the numerical reconciliation.
+
+REC-007 through REC-010 are supporting components of
+REC-005 and shall not be deducted again when already
+included in that aggregate.
 
 **Fresh solvent makeup intensity (L/tonne) =**
 
 Fresh solvent makeup (L) / PKC processed (tonnes).
 
-These indicators must use consistent reporting periods and
-defined accounting boundaries.
+Calculation ID: CALC-002.
+
+**Unaccounted solvent intensity (L/tonne) =**
+
+Unaccounted solvent (L) / PKC processed (tonnes).
+
+Calculation ID: CALC-006.
+
+These indicators must use consistent reporting periods,
+compatible measurement bases and defined accounting
+boundaries. A zero or unavailable production denominator
+shall prevent a valid intensity calculation.
+
+The intensity shall not be calculated where the underlying
+unaccounted solvent result is unavailable or unsuitable.
+
+The numerical result shall retain its positive or negative
+sign. Neither sign independently establishes physical
+solvent loss or gain.
+
+**Solvent inventory deviation (L) =**
+
+Actual solvent inventory (L)
+- Approved reference solvent inventory (L).
+
+Calculation ID: CALC-008.
+
+Actual and reference inventories shall use the same
+accounting boundary, measurement basis and applicable
+reference time. The reference inventory must be
+established using an approved engineering or inventory
+accounting basis.
+
+Where tank level measurements are converted into volume,
+the approved tank calibration or strapping table and
+applicable conversion method shall be retained.
+
+A positive result indicates actual inventory above the
+approved reference inventory. A negative result indicates
+actual inventory below the approved reference inventory.
+
+Missing or unsuitable measurement inputs shall prevent
+a valid calculation. CALC-008 shall remain distinct from
+the unaccounted solvent reconciliation under CALC-005.
+
+**Cooling tower temperature range (°C) =**
+
+Cooling water temperature returning to cooling tower (°C)
+- Cooling water temperature leaving cooling tower (°C).
+
+Using the Process Data Dictionary variable IDs:
+
+CWT-003 = CWT-002 - CWT-001.
+
+CWT-001 represents cooling water temperature leaving
+the cooling tower and supplying the process.
+
+CWT-002 represents cooling water temperature returning
+from the process to the cooling tower.
+
+Both input measurements shall use the same engineering
+unit and compatible measurement timestamps.
+
+Missing, stale, invalid, conflicting or unverified input
+measurements shall prevent a valid calculation where
+they are unsuitable for the calculation.
+
+A negative calculated temperature range shall be flagged
+for investigation. It shall not be silently converted to
+zero.
+
+The temperature range indicates temperature reduction
+across the cooling tower under recorded operating
+conditions. It does not independently establish cooling
+tower efficiency, thermal duty or approach temperature.
+
+Ambient wet-bulb temperature and cooling-water flow rate
+are outside the current measurement scope. Additional
+engineering measurements and an approved calculation
+basis would be required for those performance assessments.
+
+The calculation shall remain subject to engineering review
+before production use.
+
+Calculation ID: CALC-010.
+
+**Condenser cooling-water temperature rise (°C) =**
+
+Cooling-water outlet temperature (°C)
+- Cooling-water inlet temperature (°C).
+
+Calculation ID: CALC-011.
+
+The calculation shall be performed separately for each
+of the five condenser systems using the corresponding
+inlet and outlet measurements defined in the Process
+Data Dictionary:
+
+| Condenser | Inlet variable | Outlet variable |
+|---|---|---|
+| CON-001 | CND-004 | CND-005 |
+| CON-002 | CND-015 | CND-016 |
+| CON-003 | CND-017 | CND-018 |
+| CON-004 | CND-019 | CND-020 |
+| CON-005 | CND-021 | CND-022 |
+
+CND-023 is the calculated output variable. Each result
+shall retain its associated condenser equipment ID,
+input variable IDs and measurement timestamp or
+reporting interval. Results shall remain separately
+identifiable; they shall not be combined into a single
+plant-wide temperature-rise value.
+
+Both input measurements shall belong to the same
+condenser, use the same engineering unit and have
+compatible measurement timestamps or reporting
+intervals.
+
+Missing, stale, invalid, conflicting or unverified
+measurements shall prevent a valid calculation where
+they are unsuitable for the calculation.
+
+A negative calculated temperature rise shall be flagged
+for investigation. It shall not be silently converted
+to zero.
+
+The temperature rise is an indicator of cooling-water
+temperature change across an individual condenser.
+It does not independently establish condenser thermal
+duty, efficiency or fouling. Interpretation shall
+consider cooling-water flow, inlet temperature and
+process heat load. Cooling-water flow measurement and
+thermal-duty calculation are outside the current scope.
+
+The calculation interval shall follow the approved
+measurement and reporting interval. The calculation
+method and its use in production monitoring shall remain
+subject to engineering review.
 
 Detailed accounting boundaries, measurement requirements,
 reconciliation quality and engineering interpretation are
@@ -267,7 +482,11 @@ against plant documentation.
 | FIL-001 | Miscella filtration system | Filtration operating condition |
 | EVA-001 | Miscella evaporation system | Oil-solvent separation |
 | DTD-001 | DTDC system | Meal desolventisation and drying |
-| CND-001 | Condenser system | Solvent vapour condensation |
+| CON-001 | Extraction condenser | Solvent vapour condensation |
+| CON-002 | Desolventizer condenser | Solvent vapour condensation |
+| CON-003 | First-stage evaporator condenser | Solvent vapour condensation |
+| CON-004 | Second-stage evaporator condenser | Solvent vapour condensation |
+| CON-005 | Stripper condenser | Solvent vapour condensation |
 | TNK-001 | Solvent storage tank | Solvent inventory |
 | TNK-002 | Miscella storage tank | Miscella inventory |
 | OIL-001 | Recovered oil collection | Oil production monitoring |
@@ -303,70 +522,87 @@ equipment failure or cybersecurity incident.
 
 ### 12.2 Accounting Boundary
 
-The solvent accounting boundary shall be explicitly defined
-by identifying the storage vessels, process equipment,
-material streams and transfer points included in the
-reconciliation.
+The initial solvent reconciliation model shall use a tank-based
+measurement boundary. Opening and closing solvent inventories
+shall be derived from the designated solvent storage tank
+measurements and their approved level-to-volume relationships.
 
-Relevant solvent held within process equipment shall be
-considered even where direct inventory measurement is
-unavailable. Such limitations shall be documented and
-accounted for in the measurement quality assessment.
+The numerical reconciliation shall include only quantities
+that are measured or supported by documented, approved records.
+These may include:
 
-The following must be considered:
-
-- Opening solvent inventory.
+- Opening solvent storage tank inventory.
 - External solvent receipts.
-- Closing solvent inventory.
-- Solvent in meal discharge.
-- Solvent in recovered oil.
-- Recorded solvent emissions or vapour losses.
-- Solvent in drainage and waste streams.
-- Transfers across the accounting boundary.
-- Solvent held within process equipment.
+- Recorded transfers into the accounting boundary.
+- Closing solvent storage tank inventory.
+- Accounted external solvent outputs, including solvent in
+  meal, recovered oil, emissions, drainage and waste streams
+  where reliable measurements or records are available.
+- Recorded transfers out of the accounting boundary.
 
-Internal solvent circulation and recycling must not be counted
-as new solvent inputs.
+Solvent retained inside process equipment and pipework is not
+directly quantified by the current measurement design. This
+process hold-up shall therefore be excluded from the measured
+opening and closing tank inventories and shall not be inserted
+into the numerical reconciliation as an assumed quantity.
+
+Changes in unmeasured process hold-up may contribute to the
+calculated discrepancy. This limitation shall be disclosed
+when interpreting reconciliation results and retained as an
+unquantified process hold-up limitation.
+
+Internal solvent circulation and recycling within the
+accounting boundary shall not be counted as new solvent inputs
+or external outputs. Solvent recovered and returned within
+the boundary shall be treated as an internal recovery flow.
+Solvent transferred outside the boundary shall be recorded
+as an external output or boundary transfer, as applicable.
 
 ### 12.3 Solvent Inventory Reconciliation
 
-Unaccounted solvent is calculated as:
+The tank-based unaccounted solvent calculation is:
 
 Unaccounted solvent (L) =
 
-Opening inventory
-+ External solvent receipts
-+ Transfers into the accounting boundary
-- Closing inventory
-- Accounted external solvent outputs
-- Transfers out of the accounting boundary.
+REC-001 (opening solvent storage tank inventory)
++ REC-002 (external solvent receipts)
++ REC-003 (transfers into the accounting boundary)
+- REC-004 (closing solvent storage tank inventory)
+- REC-005 (aggregate accounted external solvent outputs)
+- REC-006 (transfers out of the accounting boundary).
 
-Opening and closing inventory must include relevant process
-hold-up within the defined accounting boundary.
+REC-005 represents aggregate accounted external solvent
+outputs. REC-007 through REC-010 are supporting components
+of REC-005 and shall not be subtracted again when already
+included in that aggregate.
 
-Transfers across the boundary must be recorded separately
-from external receipts and outputs to prevent double-counting.
+REC-011 is qualitative supporting information describing
+unquantified process hold-up. It shall not enter the numerical
+reconciliation.
+
+Opening and closing inventory shall represent the designated
+storage tank inventory only. Unmeasured solvent retained in
+process equipment and pipework shall not be added to either
+inventory value.
+
+Transfers across the accounting boundary shall be recorded
+separately from external receipts and outputs to prevent
+double-counting.
 
 Internal solvent circulation and recycling within the
-accounting boundary must not be counted as new inputs
+accounting boundary shall not be counted as new inputs
 or external outputs.
 
-Solvent recovered through condensation or other recovery
-equipment and returned within the accounting boundary
-shall be treated as an internal recovery flow, not as an
-external solvent output.
-
-Recovered solvent transferred outside the accounting
-boundary shall be recorded as an external output where
-applicable.
-
 A positive discrepancy indicates solvent not accounted for
-within the defined measurement boundary.
+by the available records within the defined measurement
+boundary. A negative discrepancy indicates that recorded
+closing inventory and outputs exceed recorded inputs. Either
+result requires engineering review and does not independently
+establish physical solvent loss or gain.
 
-A negative discrepancy indicates that recorded closing
-inventory and outputs exceed recorded inputs. It requires
-investigation and does not independently establish an
-accounting error or physical solvent gain.
+Changes in unmeasured process hold-up may affect the
+discrepancy. The calculated result shall therefore be
+interpreted with this measurement limitation clearly stated.
 
 All volume measurements must use a consistent documented
 measurement basis, including temperature correction where
@@ -374,25 +610,65 @@ applicable.
 
 ### 12.4 Solvent Consumption Indicators
 
-The platform will calculate separate indicators:
+The platform shall support the following separate indicators,
+subject to the availability and validation of their required
+measurement inputs:
 
 1. Fresh solvent makeup intensity:
 
    Fresh solvent makeup (L) / PKC processed (tonnes)
 
+   Calculation ID: CALC-002.
+
+   The proposed fresh solvent flow measurement shall use an
+   approved reporting-period totalisation or integration
+   method.
+
 2. Gross solvent circulation intensity:
 
    Gross solvent circulation (L) / PKC processed (tonnes)
 
+   Calculation ID: CALC-004.
+
+   The measurement point, aggregation method and reporting
+   period must be approved and documented before this
+   indicator is treated as a verified plant measurement.
+
 3. Solvent recovery quantity:
 
-   Measured solvent recovered during the reporting period.
+   Measured quantity of recovered solvent transferred
+   during the reporting period.
+
+   The proposed recovered-solvent transfer flow measurement
+   must be supported by an approved totalisation or
+   integration method before a reporting-period quantity
+   is calculated.
+
+   This quantity shall not be interpreted as a complete
+   measure of solvent recovery efficiency.
 
 4. Unaccounted solvent intensity:
 
    Unaccounted solvent (L) / PKC processed (tonnes)
 
-These indicators must not be treated as interchangeable.
+   Calculation ID: CALC-006.
+
+   This indicator is subject to the measurement limitations
+   and input-quality requirements defined in Section 12.3.
+
+Solvent recovery percentage (CALC-007) remains reserved
+until the engineering team defines and approves its
+measurement boundary, numerator, denominator and reporting
+period.
+
+Internal solvent recovery and recirculation shall not be
+confused with fresh solvent makeup or solvent leaving the
+accounting boundary in recovered oil (REC-008).
+
+These indicators are distinct and shall not be treated as
+interchangeable. A defined calculation or proposed
+measurement tag does not establish that corresponding
+plant instrumentation has been installed or verified.
 
 ### 12.5 Measurement Requirements
 
@@ -402,7 +678,11 @@ Solvent reconciliation requires:
 - Verified tank level and volume relationships.
 - Documented measurement accuracy.
 - Recorded receipts and transfers.
-- Defined process hold-up boundaries.
+- Approved flow-meter totalisation or integration methods
+  for reporting-period solvent quantities, where applicable.
+- Documented process hold-up limitations and any available
+  supporting records. Unmeasured equipment and pipework
+  hold-up shall not be treated as a measured inventory.
 - Recorded solvent quantities in relevant output streams.
 - Consistent temperature and volume measurement basis.
 
@@ -457,10 +737,6 @@ NOT_EVALUATED shall apply where the calculation cannot
 be performed because its calculation basis, accounting
 boundary or other essential calculation requirements
 have not been established.
-
-Where a discrepancy is successfully calculated but no
-approved tolerance is available, the status shall be
-CALCULATED_TOLERANCE_UNAVAILABLE.
 
 The system shall retain the underlying quality flags
 and reasons for each assigned status.
@@ -578,6 +854,12 @@ Where supporting security indicators exist, the matter shall be referred to auth
 
 The monitoring system shall not automatically declare that a cyberattack has occurred.
 
+Security alerts and correlated process anomalies shall
+be treated as indicators requiring validation. Correlation
+between a process discrepancy and a security event does
+not independently establish causation or confirm a
+cybersecurity incident.
+
 #### 12.8.4 Investigation Ownership and Responsibilities
 
 Investigation responsibilities shall be assigned according to the nature of the identified concern.
@@ -606,6 +888,12 @@ Evidence may include:
 Where technically available, preserved evidence shall retain its source identification, collection timestamp, integrity verification information and relevant access history.
 
 Evidence handling shall support traceability and subsequent independent review.
+
+Synthetic or simulated records shall remain clearly
+identified as such throughout evidence generation,
+storage, analysis and reporting. They shall not be
+represented as actual plant measurements or real
+cybersecurity events.
 
 Original source records shall not be silently overwritten by subsequent calculations or investigation updates.
 
@@ -669,6 +957,21 @@ non-valid quality condition simultaneously. The system
 shall retain all relevant quality flags rather than
 forcing a single condition where multiple data quality
 issues exist.
+
+The quality status and quality flags shall remain
+consistent:
+
+- VALID measurements shall have an empty quality_flags
+  list.
+- Each non-valid quality status shall have its
+  corresponding quality flag present in quality_flags.
+- Additional applicable non-valid quality flags may
+  coexist where multiple quality conditions are identified.
+
+The quality status and quality flags shall describe
+measurement quality independently of the numerical
+measurement value. They shall not replace, erase or
+alter the recorded measurement value.
 
 A measurement quality condition shall be recorded separately from the numerical measurement value.
 

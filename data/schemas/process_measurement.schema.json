@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "process_measurement.schema.json",
+  "title": "Industrial Process Measurement Record",
+  "description": "Canonical process measurement record for the AI-enabled OT security and solvent monitoring platform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "variable_id",
+    "equipment_id",
+    "tag_id",
+    "timestamp",
+    "ingestion_timestamp",
+    "value",
+    "unit",
+    "classification",
+    "source_mode",
+    "source_id",
+    "quality_status",
+    "quality_flags",
+    "reporting_period",
+    "calculation_reference"
+  ],
+  "properties": {
+    "variable_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Process variable identifier from the Process Data Dictionary."
+    },
+    "equipment_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Associated equipment identifier from the Equipment Tag Register."
+    },
+    "tag_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Associated monitoring or instrument tag, where available."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Original observation timestamp with timezone information.",
+      "pattern": "(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "ingestion_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the monitoring platform received the record.",
+      "pattern": "(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "value": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ],
+      "description": "Numerical or categorical measurement. Null is permitted only for missing measurements."
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Engineering unit or approved categorical unit."
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "M",
+        "C",
+        "S"
+      ],
+      "description": "M = Measured, C = Calculated, S = Simulated."
+    },
+    "source_mode": {
+      "type": "string",
+      "enum": [
+        "instrument",
+        "laboratory",
+        "operator",
+        "calculation",
+        "simulation"
+      ]
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the originating measurement or data source."
+    },
+    "quality_status": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "MISSING",
+        "STALE",
+        "INVALID",
+        "UNVERIFIED",
+        "CONFLICTING"
+      ]
+    },
+    "quality_flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "MISSING",
+          "STALE",
+          "INVALID",
+          "UNVERIFIED",
+          "CONFLICTING"
+        ]
+      },
+      "description": "Additional applicable non-valid quality conditions."
+    },
+    "reporting_period": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Production or reconciliation reporting period, where applicable. Use null for point-in-time measurements and calculations that are not associated with a defined reporting period."
+    },
+    "calculation_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Calculation identifier or formula reference, where applicable."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "const": "M"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_mode": {
+            "enum": [
+              "instrument",
+              "laboratory",
+              "operator"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "const": "C"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_mode": {
+            "const": "calculation"
+          },
+          "calculation_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "const": "S"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_mode": {
+            "const": "simulation"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality_status": {
+            "const": "MISSING"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality_status": {
+            "const": "VALID"
+          }
+        },
+        "required": ["quality_status"]
+      },
+      "then": {
+        "properties": {
+          "quality_flags": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality_status": {
+            "const": "MISSING"
+          }
+        },
+        "required": ["quality_status"]
+      },
+      "then": {
+        "properties": {
+          "quality_flags": {
+            "contains": {
+              "const": "MISSING"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality_status": {
+            "const": "STALE"
+          }
+        },
+        "required": ["quality_status"]
+      },
+      "then": {
+        "properties": {
+          "quality_flags": {
+            "contains": {
+              "const": "STALE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality_status": {
+            "const": "INVALID"
+          }
+        },
+        "required": ["quality_status"]
+      },
+      "then": {
+        "properties": {
+          "quality_flags": {
+            "contains": {
+              "const": "INVALID"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality_status": {
+            "const": "UNVERIFIED"
+          }
+        },
+        "required": ["quality_status"]
+      },
+      "then": {
+        "properties": {
+          "quality_flags": {
+            "contains": {
+              "const": "UNVERIFIED"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality_status": {
+            "const": "CONFLICTING"
+          }
+        },
+        "required": ["quality_status"]
+      },
+      "then": {
+        "properties": {
+          "quality_flags": {
+            "contains": {
+              "const": "CONFLICTING"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

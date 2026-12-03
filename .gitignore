@@ -32,3 +32,6 @@ evidence/private/
 # Temporary files
 tmp/
 temp/
+
+# Local document backups
+*.bak

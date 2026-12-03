@@ -137,7 +137,7 @@ Missing values must not be silently substituted with zero.
 | SLV-005 | Gross solvent circulation flow | L/hour | M/S | 5 minutes |
 | SLV-006 | Gross solvent circulation intensity | L/tonne | C | Shift/daily |
 | SLV-007 | Solvent recovery quantity | L | M/S | Shift/daily |
-| SLV-008 | Solvent recovery percentage | % | C | Shift/daily |
+| SLV-008 | Solvent recovery percentage (reserved; CALC-007 not approved for production use) | % | C | Not assigned |
 | SLV-009 | Solvent inventory deviation | L | C | Shift/daily |
 | SLV-010 | Unaccounted solvent | L | C | Shift/daily |
 | SLV-011 | Unaccounted solvent intensity | L/tonne | C | Shift/daily |
@@ -153,18 +153,107 @@ Missing values must not be silently substituted with zero.
 | DTD-004 | Meal residual solvent | ppm | M/S | Per sample |
 | DTD-005 | DTDC operating status | ON/OFF | M/S | Event-based |
 
-### 5.5 Condensation and Solvent Recovery
+
+### 5.5 Condensation Systems
+
+Each condenser is treated as an independent process system.
+Each system has four dedicated temperature measurement points:
+
+- Vapor inlet temperature, measured on the vapor line
+  entering the condenser shell.
+- Condensed-liquid outlet temperature, measured approximately
+  5–10 pipe diameters downstream of the condenser outlet
+  and before the water separator, in a flooded section of pipe.
+- Cooling-water inlet temperature at the condenser inlet.
+- Cooling-water outlet temperature at the condenser outlet.
+
+All four temperature measurements use Pt100 RTDs.
+
+The five condenser systems are:
+
+- CON-001: Extraction condenser.
+- CON-002: Desolventizer condenser.
+- CON-003: First-stage evaporator condenser.
+- CON-004: Second-stage evaporator condenser.
+- CON-005: Stripper condenser.
 
 | Variable ID | Variable | Unit | Class | Frequency |
 |---|---|---|---|---|
-| CND-001 | Condenser inlet temperature | °C | M/S | 5 minutes |
-| CND-002 | Condenser outlet temperature | °C | M/S | 5 minutes |
-| CND-003 | Condenser pressure | kPa | M/S | 5 minutes |
-| CND-004 | Cooling water inlet temperature | °C | M/S | 5 minutes |
-| CND-005 | Cooling water outlet temperature | °C | M/S | 5 minutes |
-| CND-006 | Condenser performance indicator | % | C | 5 minutes or approved interval |
+| CND-001 | Extraction condenser vapor inlet temperature | °C | M/S | 5 minutes |
+| CND-002 | Extraction condenser condensed-liquid outlet temperature | °C | M/S | 5 minutes |
+| CND-003 | Extraction condenser operating pressure | kPa | M/S | 5 minutes |
+| CND-004 | Extraction condenser cooling-water inlet temperature | °C | M/S | 5 minutes |
+| CND-005 | Extraction condenser cooling-water outlet temperature | °C | M/S | 5 minutes |
+| CND-006 | Condenser performance indicator (reserved; calculation not yet approved) | TBD | C | Not defined |
+| CND-007 | Desolventizer condenser vapor inlet temperature | °C | M/S | 5 minutes |
+| CND-008 | Desolventizer condenser condensed-liquid outlet temperature | °C | M/S | 5 minutes |
+| CND-009 | First-stage evaporator condenser vapor inlet temperature | °C | M/S | 5 minutes |
+| CND-010 | First-stage evaporator condenser condensed-liquid outlet temperature | °C | M/S | 5 minutes |
+| CND-011 | Second-stage evaporator condenser vapor inlet temperature | °C | M/S | 5 minutes |
+| CND-012 | Second-stage evaporator condenser condensed-liquid outlet temperature | °C | M/S | 5 minutes |
+| CND-013 | Stripper condenser vapor inlet temperature | °C | M/S | 5 minutes |
+| CND-014 | Stripper condenser condensed-liquid outlet temperature | °C | M/S | 5 minutes |
+| CND-015 | Desolventizer condenser cooling-water inlet temperature | °C | M/S | 5 minutes |
+| CND-016 | Desolventizer condenser cooling-water outlet temperature | °C | M/S | 5 minutes |
+| CND-017 | First-stage evaporator condenser cooling-water inlet temperature | °C | M/S | 5 minutes |
+| CND-018 | First-stage evaporator condenser cooling-water outlet temperature | °C | M/S | 5 minutes |
+| CND-019 | Second-stage evaporator condenser cooling-water inlet temperature | °C | M/S | 5 minutes |
+| CND-020 | Second-stage evaporator condenser cooling-water outlet temperature | °C | M/S | 5 minutes |
+| CND-021 | Stripper condenser cooling-water inlet temperature | °C | M/S | 5 minutes |
+| CND-022 | Stripper condenser cooling-water outlet temperature | °C | M/S | 5 minutes |
+| CND-023 | Condenser cooling-water temperature rise | °C | C | 5 minutes or approved interval |
 
-### 5.6 Equipment and Utilities
+The five condenser systems are independent equipment entities.
+Their measurements shall retain their individual equipment
+associations throughout data acquisition, processing and reporting.
+
+Each condenser's cooling-water inlet and outlet measurements
+shall be associated with that condenser's equipment ID.
+They shall not be substituted with the cooling-tower supply
+and return measurements.
+
+Local cooling-water pressure gauges are local indication
+instruments. They are not PLC-acquired pressure measurements
+unless a separate pressure transmitter is installed and
+approved for data acquisition.
+
+The condensed-liquid outlet temperature is an important
+monitoring indicator of condenser operation. It shall be
+evaluated alongside operating pressure, cooling-water
+conditions and other available process measurements.
+
+The proposed temperature locations and installation
+arrangements require engineering verification against
+approved piping and instrumentation drawings.
+
+The corresponding proposed physical monitoring tags and
+their PDD variable ID associations are defined in the
+Equipment Tag Register. Each condenser measurement shall
+retain its associated equipment ID and monitoring tag.
+
+CND-023 is the calculated output for CALC-011 and is not
+a separate physical temperature measurement. CND-006 is
+reserved for the condenser performance indicator under
+CALC-009 and shall remain undefined until its engineering
+calculation basis is approved.
+
+### 5.6 Cooling Tower
+
+| Variable ID | Variable | Unit | Class | Frequency |
+|---|---|---|---|---|
+| CWT-001 | Cooling water temperature leaving cooling tower (supply to process) | °C | M/S | 5 minutes |
+| CWT-002 | Cooling water temperature returning to cooling tower | °C | M/S | 5 minutes |
+| CWT-003 | Cooling tower temperature range | °C | C | 5 minutes or approved interval |
+
+The corresponding proposed physical monitoring tags are defined
+in the Equipment Tag Register:
+
+- CWT-001 maps to CWT-TT-001 (cooling water leaving the tower).
+- CWT-002 maps to CWT-TT-002 (cooling water returning to the tower).
+- CWT-003 is calculated using CALC-010 and is not a separate
+  physical temperature measurement.
+
+### 5.7 Equipment and Utilities
 
 | Variable ID | Variable | Unit | Class | Frequency |
 |---|---|---|---|---|
@@ -214,6 +303,9 @@ Fresh solvent makeup (L)
 
 Fresh solvent makeup must not be confused with gross solvent
 circulation.
+
+Fresh solvent makeup and PKC processed shall cover the
+same reporting period and use compatible measurement bases.
 
 A zero or unavailable production denominator must prevent
 a valid intensity calculation.
@@ -269,6 +361,13 @@ Gross solvent circulation (L)
 
 Internal circulation is not fresh solvent makeup.
 
+Gross solvent circulation shall use an approved measurement
+point, aggregation method and reporting period.
+
+Where circulation is derived from multiple flow measurements,
+the calculation basis shall be documented to prevent
+double-counting of the same solvent stream.
+
 ### 6.5 Unaccounted Solvent
 
 Calculation ID: CALC-005
@@ -285,6 +384,19 @@ Opening solvent inventory
 The calculation shall use the same defined solvent accounting
 boundary and reporting period for all contributing inputs.
 
+For this project, opening and closing solvent inventories
+represent measured storage-tank inventory only.
+
+Solvent held within process equipment and pipework is not
+quantified and is therefore not included as a measured
+inventory quantity in this calculation.
+
+Consequently, the calculated discrepancy may include the
+effect of changes in unquantified process hold-up. It shall
+be interpreted as a tank-inventory-based accounting
+discrepancy, not a complete measurement of physical solvent
+loss from the plant.
+
 The opening and closing inventories shall represent the
 beginning and end of the same reporting period respectively.
 
@@ -299,9 +411,10 @@ included in REC-005.
 REC-006 represents transfers out of the accounting boundary
 and shall be accounted for separately.
 
-REC-011 is supporting information for inventory assessment
-and shall not be independently added or subtracted unless
-the approved accounting method explicitly requires it.
+REC-011 is qualitative supporting information describing
+unquantified solvent hold-up within process equipment and
+pipework. It shall not be added to or subtracted from the
+calculated reconciliation.
 
 Internal solvent recovery and recirculation within the
 accounting boundary shall not be treated as new external
@@ -413,9 +526,87 @@ Calculation ID: CALC-009
 The condenser performance indicator requires an approved
 engineering calculation and operating basis.
 
-Until the calculation method is approved, the variable shall
-remain undefined for production use.
+The calculation definition, required measurements, units,
+calculation method, validation criteria, and applicable
+reporting period or reference time must be documented
+and approved before production use.
 
+Until the calculation basis is approved, the variable shall
+remain undefined and shall not be calculated or used for
+operational decisions.
+
+### 6.10 Cooling Tower Temperature Range
+
+Calculation ID: CALC-010
+
+Cooling tower temperature range (°C) =
+
+Cooling water temperature returning to cooling tower (°C)
+− Cooling water temperature leaving cooling tower (°C)
+
+Using the Process Data Dictionary variable IDs:
+
+CWT-003 = CWT-002 − CWT-001
+
+Where:
+
+- CWT-001 represents cooling water temperature leaving the cooling tower and supplying the process.
+- CWT-002 represents cooling water temperature returning from the process to the cooling tower.
+- CWT-003 represents the calculated temperature reduction across the cooling tower.
+
+Both input measurements shall use the same engineering unit and compatible measurement timestamps.
+
+Missing, stale, invalid, conflicting or unverified input measurements shall prevent a valid calculation where they are unsuitable for the calculation.
+
+A negative calculated temperature range shall be flagged for investigation of measurement validity, sensor identification, operating conditions or process configuration. It shall not be silently converted to zero.
+
+The temperature range indicates the temperature reduction achieved across the cooling tower under the recorded operating conditions. It does not independently establish cooling tower efficiency, thermal duty or approach temperature.
+
+Ambient wet-bulb temperature and cooling-water flow rate are not currently included in the defined measurement scope. Additional engineering measurements and an approved calculation basis would be required for those performance assessments.
+
+The calculation shall remain subject to engineering review before production use.
+
+### 6.11 Condenser Cooling-Water Temperature Rise
+
+Calculation ID: CALC-011
+
+Condenser cooling-water temperature rise (°C) =
+
+Cooling-water outlet temperature (°C)
+− Cooling-water inlet temperature (°C)
+
+Using the Process Data Dictionary variable IDs:
+
+CND-023 = Cooling-water outlet temperature − Cooling-water inlet temperature
+
+The calculation shall be performed separately for each condenser using its own cooling-water inlet and outlet measurements:
+
+| Condenser equipment ID | Cooling-water inlet | Cooling-water outlet | Calculated output |
+|---|---|---|---|
+| CON-001 — Extraction condenser | CND-004 | CND-005 | CND-023 |
+| CON-002 — Desolventizer condenser | CND-015 | CND-016 | CND-023 |
+| CON-003 — First-stage evaporator condenser | CND-017 | CND-018 | CND-023 |
+| CON-004 — Second-stage evaporator condenser | CND-019 | CND-020 | CND-023 |
+| CON-005 — Stripper condenser | CND-021 | CND-022 | CND-023 |
+
+CND-023 is a reusable calculated variable definition. Each calculated result shall retain its associated condenser equipment ID, input variable IDs and measurement timestamp or reporting interval. The five condenser results shall remain separately identifiable and shall not be combined into one plant-wide value.
+
+Both input measurements shall:
+
+- Belong to the same condenser.
+- Use the same engineering unit.
+- Have compatible timestamps and reporting intervals.
+- Meet the applicable measurement-quality and freshness requirements.
+
+Missing, stale, invalid, conflicting or unverified input measurements shall prevent a valid calculation where they are unsuitable for the calculation.
+
+A negative calculated temperature rise shall be flagged for investigation of measurement validity, sensor identification, operating conditions or process configuration. It shall not be silently converted to zero.
+
+The calculated temperature rise is an operating and trending indicator of the cooling-water temperature change across an individual condenser. It does not independently establish condenser thermal duty, efficiency or fouling.
+
+Interpretation shall consider cooling-water flow, cooling-water inlet temperature and process heat load. Cooling-water flow and the additional measurements required to determine thermal duty are outside the current defined measurement scope.
+
+The calculation interval shall follow the approved measurement and reporting interval. The calculation method and its use in production monitoring shall remain subject to engineering review.
 
 ## 7. Solvent Reconciliation Input Register
 
@@ -431,9 +622,18 @@ shall not be subtracted again when already included in REC-005.
 
 ### 7.1 Reconciliation Input Interpretation and Measurement Basis
 
-All reconciliation inputs shall represent quantities crossing
-or held within the defined solvent accounting boundary during
-the applicable reporting period.
+REC-001 through REC-010 shall represent applicable quantified
+solvent inventory, receipts, transfers and external output
+quantities associated with the defined accounting boundary
+during the reporting period. Opening and closing inventory
+measurements are limited to the designated solvent storage
+tanks. Unquantified process hold-up is documented separately
+under REC-011 and shall not be treated as a numerical input.
+
+REC-011 is qualitative supporting information on process
+hold-up and is not a quantified reconciliation input.
+
+REC-012 represents reporting-period PKC throughput.
 
 REC-005 shall represent the aggregate of applicable accounted
 external solvent outputs. It shall exclude REC-006, which
@@ -474,21 +674,26 @@ are interpreted.
 | REC-008 | Solvent in recovered oil | L |
 | REC-009 | Recorded emissions or vapour losses | L |
 | REC-010 | Solvent in drainage and waste streams | L |
-| REC-011 | Estimated or measured process hold-up | L |
+| REC-011 | Process hold-up assessment (unquantified) | Text/status |
 | REC-012 | Reporting period PKC throughput | tonnes |
 
 Every input must retain its source, measurement method,
 observation time, reporting period and quality information
 where available.
 
-Process hold-up estimates must be identified as estimates,
-not direct measurements.
+Process hold-up shall be recorded as an unquantified
+operational limitation. No numerical value shall be assigned
+unless an approved measurement or estimation method
+is established.
 
-Where process hold-up is included in opening or closing
-inventory, the applicable estimate and method shall be
-documented. REC-011 is supporting information for inventory
-assessment and shall not be added or subtracted independently
-unless the approved accounting method explicitly requires it.
+Opening and closing solvent inventories are based on
+storage-tank measurements only. Process hold-up within
+equipment and pipework is not quantified or included in
+these inventory measurements.
+
+REC-011 shall document this limitation as supporting
+operational information. It shall not be added to or
+subtracted from the solvent reconciliation.
 
 Unavailable quantities must remain explicitly unavailable.
 
@@ -508,6 +713,19 @@ The following quality conditions shall be supported.
 | CONFLICTING | Relevant measurements disagree beyond approved comparison limits |
 
 Multiple non-valid quality flags may coexist.
+
+The following consistency rules shall apply between quality
+status and quality flags:
+
+- Where quality status is VALID, quality flags shall be empty.
+- Where quality status is non-valid, the corresponding quality
+  flag shall be present in the quality flags.
+- Additional applicable non-valid quality flags may coexist
+  with the flag corresponding to the primary quality status.
+
+Quality status and quality flags are separate data-quality
+metadata. They shall not replace, overwrite or be used as
+substitutes for the numerical measurement value.
 
 Quality status must remain separate from the numerical
 measurement value.
@@ -549,12 +767,27 @@ The initial project acquisition assumptions are:
 | Solvent reconciliation | Per shift and daily |
 | OT security events | Event-based |
 
-These are initial project simulation assumptions,
-not confirmed installed plant acquisition settings
-or mandatory deployment requirements. Actual acquisition
-frequencies shall be established through approved
-instrumentation, process engineering and OT architecture
-requirements.
+These frequencies are initial project simulation and portfolio
+development assumptions. They are not confirmed installed
+plant acquisition rates, PLC scan rates, historian settings
+or mandatory deployment requirements.
+
+Acquisition frequency shall be configurable by process
+variable, equipment, source and applicable monitoring
+requirement. Actual acquisition frequencies shall be
+established through approved instrumentation, process
+engineering, operational and OT architecture requirements.
+
+Event-based records shall retain the event occurrence time
+and source timestamp where available.
+
+Calculated variables shall use input measurements with
+compatible timestamps and reporting intervals. Their
+calculation intervals shall follow the approved measurement
+and reporting basis.
+
+Changes to acquisition settings shall be documented and
+version-controlled.
 
 ## 11. Engineering Validation Requirements
 
@@ -574,9 +807,24 @@ The monitoring platform shall support:
 - Measurement uncertainty documentation.
 - Instrument calibration status where available.
 
-No alarm limit, instrument range or measurement freshness
-threshold shall be treated as an approved plant limit until
-verified by authorised engineering personnel.
+The validation functions above are data-quality and
+engineering monitoring capabilities. They do not, by
+themselves, establish approved plant operating limits,
+process alarms or equipment protection functions.
+
+Unexpected measurement changes shall be assessed against
+approved engineering criteria where such criteria exist.
+The system shall not invent rate-of-change limits,
+instrument operating ranges, alarm thresholds or equipment
+fault conditions.
+
+Measurement freshness limits and validation thresholds
+shall be configurable and subject to authorised engineering
+approval before production use.
+
+The monitoring platform shall not replace plant control
+systems, safety instrumented systems, operator judgement
+or approved operating procedures.
 
 ## 12. OT and Cybersecurity Data Separation
 
@@ -612,9 +860,12 @@ The following require confirmation before real plant deployment:
 - Actual process operating temperatures and pressures.
 - Tank calibration and strapping tables.
 - Tank level-to-volume relationships.
-- Approved solvent accounting boundary, including
-  storage vessels, process equipment, transfer points
-  and included or excluded material streams.
+- Approved solvent accounting boundary and included or
+  excluded material streams, explicitly documenting that
+  opening and closing inventory is based on storage-tank
+  measurements and process equipment and pipework hold-up
+  is currently unquantified and excluded from inventory
+  measurements.
 - Temperature correction and density basis.
 - Laboratory sampling procedures.
 - Measurement accuracy and uncertainty.
@@ -622,14 +873,19 @@ The following require confirmation before real plant deployment:
 - Solvent reconciliation tolerance.
 - Solvent recovery calculation basis.
 - Condenser performance calculation.
-- Process hold-up estimation method.
+- Cooling tower temperature-range measurement basis and calculation validation.
+- Potential process hold-up measurement or estimation
+  method, if introduced under a future approved
+  accounting basis.
 - Approved measurement freshness requirements.
 
 ## 14. Future Development
 
 The data dictionary will be extended to support:
 
-1. Equipment and instrument tag register.
+1. Field verification, approval and controlled extension
+   of ETR-001, the project equipment and instrument tag
+   register.
 2. Synthetic PLC/SCADA telemetry.
 3. Process data validation schemas.
 4. Solvent reconciliation engine.
@@ -652,6 +908,12 @@ The data dictionary will be extended to support:
 | Primary scope | PKC solvent extraction |
 | Future scope | Palm kernel oil refinery |
 
-Changes to engineering formulas, measurement classifications,
-units and approved operating limits shall be documented
-and reviewed before implementation.
+Changes to process variable definitions, equipment and
+instrument tag mappings, measurement classifications,
+units, data-quality rules, acquisition settings, calculation
+methods and approved operating limits shall be documented,
+version-controlled and reviewed by authorised personnel
+before implementation.
+
+Changes shall preserve traceability to previous definitions
+and affected records where applicable.

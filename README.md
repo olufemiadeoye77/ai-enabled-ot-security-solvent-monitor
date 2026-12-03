@@ -2,93 +2,171 @@
 
 ## 1. Project Overview
 
-An educational industrial monitoring and defensive OT cybersecurity
-platform designed initially for a palm kernel cake solvent-extraction
-plant, with planned expansion to edible oil refinery operations.
+An engineering-led, read-only industrial process monitoring and defensive OT cybersecurity project, initially focused on a 50-tonne-per-day palm kernel cake (PKC) solvent-extraction plant using an SRG hexane extraction process.
 
-The platform combines process monitoring, anomaly detection,
-cybersecurity event analysis, event correlation, AI-assisted
-investigation and operational reporting.
+The project establishes a structured industrial data foundation for process monitoring, engineering calculations, measurement-quality validation and future OT cybersecurity integration.
 
-## 2. Project Objectives
+The initial implementation uses synthetic process telemetry and project-defined engineering measurement points. It does not represent verified live plant instrumentation or actual production telemetry.
 
-- Monitor industrial process operating conditions.
-- Detect unusual solvent consumption and potential solvent losses.
-- Monitor extraction efficiency and production performance.
-- Analyse simulated OT cybersecurity events.
-- Correlate process anomalies with cybersecurity alerts.
-- Support SOC investigation and incident triage.
-- Provide explainable analytical findings.
-- Generate engineering and security reports.
-- Provide interactive operational dashboards.
+The long-term objective is to develop an integrated industrial intelligence platform combining process engineering, OT cybersecurity, data analytics and explainable AI.
 
-## 3. Development Phases
+## 2. Engineering Design Basis
 
-### Phase 1: Solvent Extraction
+- Process: Palm kernel cake solvent extraction.
+- Design capacity: 50 tonnes per day.
+- Extraction system: Rotocel extractor.
+- Solvent: SRG hexane.
+- Operating assumption: 24-hour operation.
+- Initial scope: Extraction plant monitoring.
+- Future scope: Separate palm kernel oil refinery monitoring module.
 
-- Process monitoring.
-- Solvent consumption analysis.
-- Extraction performance monitoring.
-- OT cybersecurity event detection.
-- Process and security event correlation.
+The engineering definitions and proposed measurement points are documented in the Plant Engineering Specification, Process Data Dictionary and Equipment Tag Register.
 
-### Phase 2: Oil Refinery
+Project-defined equipment IDs and instrument tags are proposed monitoring references. They must not be interpreted as confirmed installed plant tags.
 
-- Degumming monitoring.
-- Neutralization monitoring.
-- Bleaching monitoring.
-- Filtration monitoring.
-- Deodorization monitoring.
-- Utilities and energy monitoring.
-- Refinery quality and performance analysis.
+## 3. Implemented Capabilities
 
-### Phase 3: Integrated Industrial Intelligence
+### 3.1 Engineering and Process Data Foundation
 
-- Extraction and refinery integration.
-- Unified industrial monitoring.
-- Cross-process analytics.
-- AI-assisted SOC investigation.
-- Consolidated operational reporting.
+- Structured process variable definitions.
+- Equipment identification and proposed monitoring tag register.
+- Measured, calculated and simulated data classifications.
+- Process measurement data schema.
+- Standardised measurement quality statuses and flags.
+- Data traceability and source identification requirements.
+
+### 3.2 Synthetic Process Telemetry
+
+- Synthetic process telemetry generation.
+- Configurable sampling periods and intervals.
+- Timezone-aware observation timestamps.
+- Reproducible synthetic measurement values.
+- Explicit simulation source identification.
+- Atomic output-file replacement.
+
+All generated process measurements are classified as simulated (S), not actual plant measurements.
+
+### 3.3 Engineering Calculations
+
+The current calculation implementation includes condenser cooling-water temperature rise (CALC-011).
+
+The calculation is performed independently for five defined condenser systems, retaining the associated equipment identity, input references and timestamps.
+
+The output records are classified as calculated (C). They retain traceability to their simulated source measurements.
+
+Other engineering calculations are defined in the Process Data Dictionary, but should not be assumed to have production-ready software implementations unless separately identified as implemented.
+
+### 3.4 Data Validation and Testing
+
+- JSON Schema validation using Draft 2020-12.
+- Measurement quality status and flag validation.
+- Required-field and data-type checks.
+- Timestamp and duplicate-record checks.
+- Automated tests for synthetic telemetry generation.
+- Automated tests for engineering calculations and calculated telemetry.
 
 ## 4. Technology Stack
 
+**Runtime**
 - Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Streamlit
-- Plotly
-- Matplotlib
+- JSON Schema
+- `jsonschema`
+
+**Development and testing**
 - Pytest
 
-## 5. Safety and Security Scope
+## 5. Repository Structure
 
-This is an educational defensive monitoring project.
+```text
+.
+├── data/
+│   ├── schemas/
+│   └── synthetic/
+├── docs/
+│   ├── operations/
+│   └── process-data/
+├── scripts/
+├── src/
+│   └── data/
+├── tests/
+├── requirements.txt
+└── requirements-dev.txt
+```
 
-It uses synthetic industrial datasets and simulated security events.
+## 6. Running the Project
 
-The platform is designed to operate in a read-only analytical capacity.
+### 6.1 Install dependencies
 
-It does not connect to live PLCs, SCADA systems, industrial networks
-or production equipment.
+```bash
+python -m pip install -r requirements-dev.txt
+```
 
-It does not issue control commands or modify plant operations.
+### 6.2 Generate synthetic process telemetry
 
-## 6. Project Status
+```bash
+python scripts/generate_synthetic_telemetry.py
+```
 
-Stage 1: Initial project environment and architecture setup.
+### 6.3 Generate calculated condenser telemetry
 
-## 7. Planned Architecture
+```bash
+python scripts/generate_calculated_telemetry.py
+```
 
-- Industrial process monitoring.
-- OT cybersecurity monitoring.
-- Event correlation.
-- AI-assisted investigation.
-- Analytics and reporting.
-- Interactive dashboard.
+### 6.4 Run automated tests
 
-## 8. Disclaimer
+```bash
+python -m pytest -q
+```
 
-Detection results are analytical indicators requiring human
-verification. They do not independently establish the existence
-of a real industrial fault, process failure or cyberattack.
+## 7. Safety and Security Boundaries
+
+This project is an educational and engineering portfolio implementation.
+
+- No live PLC or SCADA connection is implemented.
+- No direct industrial network connection is implemented.
+- No operational control commands are issued.
+- No plant operating conditions are changed.
+- Synthetic measurements are not actual plant telemetry.
+- Calculated outputs are illustrative and depend on their source measurements.
+- Proposed equipment IDs and monitoring tags require engineering verification.
+- Calculated indicators do not independently establish equipment failure or process abnormalities.
+
+The platform is intended for read-only monitoring and analytical development, not as a replacement for process control systems, safety instrumented systems, approved operating procedures or operator judgement.
+
+## 8. Current Development Status
+
+**Implemented foundation**
+- Engineering documentation and proposed equipment/tag definitions.
+- Process measurement schema and validation.
+- Synthetic telemetry generation.
+- CALC-011 condenser cooling-water temperature-rise calculation.
+- Automated test suite.
+
+**Future development**
+- Solvent inventory reconciliation engine.
+- Broader extraction performance calculations.
+- Process anomaly detection.
+- Equipment condition monitoring.
+- Synthetic PLC/SCADA data integration.
+- OT asset inventory and cybersecurity event ingestion.
+- Process and cybersecurity event correlation.
+- Explainable AI-assisted investigation.
+- SOC-oriented reporting.
+- Interactive operational dashboards.
+
+### Verification Evidence
+
+The current software verification results are documented in:
+
+[Stage 7 — Software Verification Evidence](docs/testing/stage7-verification.md)
+
+The recorded verification run passed all 151 automated tests. The process-telemetry quality inspection assessed 324 simulated records from `data/synthetic/process_telemetry.jsonl`; all 324 passed schema validation, with no reported data-quality findings. The separate calculated-telemetry dataset is not included in this quality report.
+
+Palm kernel oil refinery monitoring is planned as a separate future development phase.
+
+## 9. Disclaimer
+
+This project does not provide operational control, safety protection or autonomous process diagnosis.
+
+Analytical outputs are indicators for engineering review and human verification. They do not independently confirm solvent loss, equipment failure, process faults or cyberattacks.
