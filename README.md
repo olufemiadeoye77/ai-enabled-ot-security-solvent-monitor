@@ -93,6 +93,14 @@ Other engineering calculations are defined in the Process Data Dictionary, but s
 └── requirements-dev.txt
 ```
 
+### 5.1 Architecture Documentation
+
+The following diagrams explain the current monitoring design, PKC process context and proposed OT cybersecurity architecture:
+
+- [System Architecture](docs/architecture/system-architecture.md)
+- [PKC Extraction Process Flow](docs/architecture/pkc-extraction-process-flow.md)
+- [Conceptual OT Cybersecurity Architecture](docs/architecture/ot-cybersecurity-architecture.md)
+
 ## 6. Running the Project
 
 ### 6.1 Install dependencies
